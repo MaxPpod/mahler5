@@ -10,16 +10,17 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:var(--text)}
 #top{position:sticky;top:0;z-index:10;background:linear-gradient(#000,#0b090a);border-bottom:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.6)}
-#player{width:min(100%,calc(24vh*16/9));aspect-ratio:16/9;margin:0 auto;background:#000}
-#now{padding:5px 14px 2px;font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--gold);letter-spacing:.3px;min-height:28px;text-align:center}
-#op{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:4px 10px 8px}
-#op button{padding:7px 4px;font-size:13px;line-height:1.2}
+#player{width:min(100%,calc(21vh*16/9));aspect-ratio:16/9;margin:0 auto;background:#000}
+#player iframe{width:100%;height:100%;display:block}
+#now{padding:3px 14px 1px;font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--gold);letter-spacing:.3px;min-height:24px;text-align:center}
+#op{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:3px 10px 7px}
+#op button{padding:6px 3px;font-size:12px;line-height:1.2}
 #op button small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
 #op.off button{opacity:.35;pointer-events:none}
 .wrap{max-width:900px;margin:0 auto;padding:6px 14px 60px}
-h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:28px;margin:18px 0 0;color:var(--text)}
+h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:24px;margin:10px 0 0;color:var(--text)}
 .sub{color:var(--muted);font-size:13px;margin:2px 0 6px}
-h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:19px;color:var(--gold);margin:22px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);letter-spacing:.4px}
+h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:19px;color:var(--gold);margin:14px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);letter-spacing:.4px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 button{font-family:inherit;font-size:15px;font-weight:500;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 15px;cursor:pointer;transition:.15s}
 button:hover{border-color:var(--gold)}
@@ -27,6 +28,7 @@ button:active{transform:scale(.97)}
 button.on{background:linear-gradient(var(--wine2),var(--wine));border-color:var(--gold);color:#fff}
 #op button{background:#1d1719}
 #op button:hover{background:var(--wine)}
+#op button.db{border-color:var(--gold);color:var(--gold)}
 </style></head><body>
 <div id="top">
  <div id="player"></div>
@@ -42,7 +44,7 @@ button.on{background:linear-gradient(var(--wine2),var(--wine));border-color:var(
 <script>
 const VIDEO='OZTRNLvqtNY';
 const DATA=[{"id":"M1","name":"Movement 1","marks":[["Beginning",788],["Rehearsal 1",826],["Rehearsal 2",853],["Rehearsal 3",910],["Rehearsal 4",960],["Rehearsal 5",1027],["Rehearsal 6",1052],["Rehearsal 7",1097],["Rehearsal 8",1117],["Rehearsal 9",1142],["Rehearsal 10",1161],["Rehearsal 11",1196],["Rehearsal 12",1242],["Rehearsal 13",1276],["Rehearsal 14",1307],["Rehearsal 15",1367],["Rehearsal 16",1394],["Rehearsal 17",1427],["Rehearsal 18",1447],["Rehearsal 19",1484]]},{"id":"M2","name":"Movement 2","marks":[["Beginning",1535],["Rehearsal 1",1550],["Rehearsal 2",1566],["Rehearsal 3",1579],["Rehearsal 4",1591],["Rehearsal 5",1610],["Rehearsal 6",1666],["Rehearsal 7",1698],["Rehearsal 8",1722],["Rehearsal 9",1746],["Rehearsal 10",1765],["Rehearsal 11",1781],["Rehearsal 12",1868],["Rehearsal 13",1900],["Rehearsal 14",1937],["Rehearsal 15",1950],["Rehearsal 16",1987],["Rehearsal 17",2019],["Rehearsal 18",2036],["Rehearsal 19",2050],["Rehearsal 20",2066],["Rehearsal 21",2095],["Rehearsal 22",2124],["Rehearsal 23",2140],["Rehearsal 24",2176],["Rehearsal 25",2205.5],["Rehearsal 26",2223],["Rehearsal 27",2244],["Rehearsal 28",2260],["Rehearsal 29",2287.5],["Rehearsal 30",2318.5],["Rehearsal 31",2329],["Rehearsal 32",2341],["Rehearsal 33",2369]]},{"id":"M3","name":"Movement 3","marks":[["Beginning",2426],["Rehearsal 1",2442],["Rehearsal 2",2469],["Rehearsal 3",2505],["Rehearsal 4",2529],["Rehearsal 5",2557],["Rehearsal 6",2574],["Rehearsal 7",2633],["Rehearsal 8",2662],["Rehearsal 9",2721],["Rehearsal 10",2744],["Rehearsal 11",2840],["Rehearsal 12",2904.5],["Rehearsal 13",2958],["Rehearsal 14",3003],["Rehearsal 15",3066],["Rehearsal 16",3093],["Rehearsal 17",3108],["Rehearsal 18",3138],["Rehearsal 19",3149.5],["Rehearsal 20",3175.5],["Rehearsal 21",3189],["Rehearsal 22",3206.5],["Rehearsal 23",3230],["Rehearsal 24",3264],["Rehearsal 25",3286],["Rehearsal 26",3301],["Rehearsal 27",3332],["Pickup to 28",3357.5],["Rehearsal 29",3386],["Rehearsal 30",3449],["Rehearsal 31",3486],["Rehearsal 32",3501.5]]},{"id":"M4","name":"Movement 4","marks":[["Beginning",3528],["Rehearsal 1",3634],["Rehearsal 2",3746],["Rehearsal 3",3905],["Rehearsal 4",3982]]},{"id":"M5","name":"Movement 5","marks":[["Beginning",4093.5],["Rehearsal 1",4151],["Rehearsal 2",4169],["Rehearsal 3",4204],["Rehearsal 4",4226],["Rehearsal 5",4257],["Rehearsal 6",4283],["Rehearsal 7",4302],["Rehearsal 8",4352.5],["Rehearsal 9",4375],["Rehearsal 10",4408.5],["Rehearsal 11",4433],["Rehearsal 12",4455],["Rehearsal 13",4471],["Rehearsal 14",4487.5],["Rehearsal 15",4504],["Rehearsal 16",4530],["Rehearsal 17",4571],["Rehearsal 18",4590],["Rehearsal 19",4614.5],["Rehearsal 20",4633],["Rehearsal 21",4647.5],["Rehearsal 22",4667],["Rehearsal 23",4690],["Rehearsal 24",4702.5],["Rehearsal 25",4723],["Rehearsal 26",4741.5],["Rehearsal 27",4765],["Rehearsal 28",4815],["Rehearsal 29",4839.5],["Rehearsal 30",4858.5],["Rehearsal 31",4888],["Rehearsal 32",4912],["Rehearsal 33",4926.5],["Rehearsal 34",4957.5],["Rehearsal 35",4980]]}];
-const OFFSETS=[["Downbeat",0],["5 sec",5],["10 sec",10],["15 sec",15]];
+const OFFSETS=[["15 sec before",15],["10 sec before",10],["5 sec before",5],["Downbeat",0]];
 let player,ready=false,mov=null,mark=null;
 const tag=document.createElement('script');
 tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
@@ -62,7 +64,7 @@ function drawOp(){const e=document.getElementById('op');e.innerHTML='';
  e.className=mark?'':'off';
  OFFSETS.forEach(o=>{const t=mark?Math.max(0,mark[1]-o[1]):0;
   const b=document.createElement('button');
-  b.innerHTML=o[0]+'<small>'+(mark?fmt(t):'')+'</small>';
+  b.innerHTML=o[0]+'<small>'+(mark?fmt(t):'')+'</small>';if(o[1]===0)b.className='db';
   b.onclick=()=>go(t,o[0]);e.appendChild(b)})}
 function drawNow(){const n=document.getElementById('now');
  n.textContent=mark?mov.name+'  \u00b7  '+mark[0]:(mov?mov.name+' \u00b7 pick a marker':'Choose a movement to begin')}
