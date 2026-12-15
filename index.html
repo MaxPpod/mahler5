@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahler 5 Bass Study Guide</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#111;color:#eee}
+#top{position:sticky;top:0;background:#000;z-index:5}
+#player{width:100%;aspect-ratio:16/9;max-height:40vh}
+#status{padding:6px 12px;font-size:14px;color:#aaa}
+.wrap{padding:12px}
+button{font-size:16px;border:0;border-radius:8px;padding:12px;margin:4px;background:#2a2a2a;color:#eee}
+button.on{background:#b8860b}
+.row{display:flex;flex-wrap:wrap}
+h3{margin:14px 4px 4px;color:#b8860b}
+</style></head><body>
+<div id="top"><div id="player"></div><div id="status">Pick a movement</div></div>
+<div class="wrap"><h3>Movement</h3><div id="mv" class="row"></div>
+<h3>Rehearsal marker</h3><div id="mk" class="row"></div>
+<h3>Start from</h3><div id="op" class="row"></div></div>
+<script>
+const VIDEO='OZTRNLvqtNY';
+const DATA=[{"id":"M1","name":"Movement 1","marks":[["Beginning",788],["Rehearsal 1",826],["Rehearsal 2",853],["Rehearsal 3",910],["Rehearsal 4",960],["Rehearsal 5",1027],["Rehearsal 6",1052],["Rehearsal 7",1097],["Rehearsal 8",1117],["Rehearsal 9",1142],["Rehearsal 10",1161],["Rehearsal 11",1196],["Rehearsal 12",1242],["Rehearsal 13",1276],["Rehearsal 14",1307],["Rehearsal 15",1367],["Rehearsal 16",1394],["Rehearsal 17",1427],["Rehearsal 18",1447],["Rehearsal 19",1484]]},{"id":"M2","name":"Movement 2","marks":[["Beginning",1535],["Rehearsal 1",1550],["Rehearsal 2",1566],["Rehearsal 3",1579],["Rehearsal 4",1591],["Rehearsal 5",1610],["Rehearsal 6",1666],["Rehearsal 7",1698],["Rehearsal 8",1722],["Rehearsal 9",1746],["Rehearsal 10",1765],["Rehearsal 11",1781],["Rehearsal 12",1868],["Rehearsal 13",1900],["Rehearsal 14",1937],["Rehearsal 15",1950],["Rehearsal 16",1987],["Rehearsal 17",2019],["Rehearsal 18",2036],["Rehearsal 19",2050],["Rehearsal 20",2066],["Rehearsal 21",2095],["Rehearsal 22",2124],["Rehearsal 23",2140],["Rehearsal 24",2176],["Rehearsal 25",2205.5],["Rehearsal 26",2223],["Rehearsal 27",2244],["Rehearsal 28",2260],["Rehearsal 29",2287.5],["Rehearsal 30",2318.5],["Rehearsal 31",2329],["Rehearsal 32",2341],["Rehearsal 33",2369]]},{"id":"M3","name":"Movement 3","marks":[["Beginning",2426],["Rehearsal 1",2442],["Rehearsal 2",2469],["Rehearsal 3",2505],["Rehearsal 4",2529],["Rehearsal 5",2557],["Rehearsal 6",2574],["Rehearsal 7",2633],["Rehearsal 8",2662],["Rehearsal 9",2721],["Rehearsal 10",2744],["Rehearsal 11",2840],["Rehearsal 12",2904.5],["Rehearsal 13",2958],["Rehearsal 14",3003],["Rehearsal 15",3066],["Rehearsal 16",3093],["Rehearsal 17",3108],["Rehearsal 18",3138],["Rehearsal 19",3149.5],["Rehearsal 20",3175.5],["Rehearsal 21",3189],["Rehearsal 22",3206.5],["Rehearsal 23",3230],["Rehearsal 24",3264],["Rehearsal 25",3286],["Rehearsal 26",3301],["Rehearsal 27",3332],["Pickup to 28",3357.5],["Rehearsal 29",3386],["Rehearsal 30",3449],["Rehearsal 31",3486],["Rehearsal 32",3501.5]]},{"id":"M4","name":"Movement 4","marks":[["Beginning",3528],["Rehearsal 1",3634],["Rehearsal 2",3746],["Rehearsal 3",3905],["Rehearsal 4",3982]]},{"id":"M5","name":"Movement 5","marks":[["Beginning",4093.5],["Rehearsal 1",4151],["Rehearsal 2",4169],["Rehearsal 3",4204],["Rehearsal 4",4226],["Rehearsal 5",4257],["Rehearsal 6",4283],["Rehearsal 7",4302],["Rehearsal 8",4352.5],["Rehearsal 9",4375],["Rehearsal 10",4408.5],["Rehearsal 11",4433],["Rehearsal 12",4455],["Rehearsal 13",4471],["Rehearsal 14",4487.5],["Rehearsal 15",4504],["Rehearsal 16",4530],["Rehearsal 17",4571],["Rehearsal 18",4590],["Rehearsal 19",4614.5],["Rehearsal 20",4633],["Rehearsal 21",4647.5],["Rehearsal 22",4667],["Rehearsal 23",4690],["Rehearsal 24",4702.5],["Rehearsal 25",4723],["Rehearsal 26",4741.5],["Rehearsal 27",4765],["Rehearsal 28",4815],["Rehearsal 29",4839.5],["Rehearsal 30",4858.5],["Rehearsal 31",4888],["Rehearsal 32",4912],["Rehearsal 33",4926.5],["Rehearsal 34",4957.5],["Rehearsal 35",4980]]}];
+const OFFSETS=[["Downbeat",0],["5 sec before",5],["10 sec before",10],["15 sec before",15]];
+let player,ready=false,mov=null,mark=null;
+const tag=document.createElement('script');
+tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+function onYouTubeIframeAPIReady(){
+ player=new YT.Player('player',{videoId:VIDEO,playerVars:{playsinline:0,rel:0},
+  events:{onReady:()=>{ready=true}}});
+}
+function fmt(s){const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+ return (h?h+':'+String(m).padStart(2,'0'):m)+':'+(x<10?'0':'')+x}
+function mkBtn(label,fn,parent,on){const b=document.createElement('button');
+ b.textContent=label;if(on)b.className='on';b.onclick=fn;parent.appendChild(b)}
+function drawMov(){const e=document.getElementById('mv');e.innerHTML='';
+ DATA.forEach(m=>mkBtn(m.name,()=>{mov=m;mark=null;drawAll()},e,mov===m))}
+function drawMk(){const e=document.getElementById('mk');e.innerHTML='';
+ if(!mov)return;mov.marks.forEach(k=>mkBtn(k[0],()=>{mark=k;drawAll()},e,mark===k))}
+function drawOp(){const e=document.getElementById('op');e.innerHTML='';
+ if(!mark)return;OFFSETS.forEach(o=>{const t=Math.max(0,mark[1]-o[1]);
+  mkBtn(o[0]+' ('+fmt(t)+')',()=>go(t,o[0]),e,false)})}
+function go(t,lab){if(!ready)return;
+ document.getElementById('status').textContent=mov.name+' / '+mark[0]+' / '+lab;
+ player.seekTo(t,true);player.playVideo();
+ window.scrollTo({top:0,behavior:'smooth'});
+ try{const f=player.getIframe();(f.requestFullscreen||f.webkitRequestFullscreen).call(f)}catch(e){}}
+function drawAll(){drawMov();drawMk();drawOp()}
+drawAll();
+</script></body></html>
